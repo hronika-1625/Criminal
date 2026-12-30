@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>План хроник — Криминальные хроники веков</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#efe6d0; font-family:Georgia,"Times New Roman",serif; color:#2b2118; line-height:1.55; }
+.sheet { max-width:760px; margin:24px auto 40px; background:#faf6ea; border:3px double #8b1e1e;
+  box-shadow:0 3px 14px rgba(43,33,24,.18); padding:34px 38px 40px; }
+@media (max-width:640px){ .sheet{ margin:10px; padding:22px 16px 30px; } }
+/* Шапка газеты */
+.masthead { text-align:center; border-bottom:3px double #2b2118; padding-bottom:14px; margin-bottom:8px; }
+.masthead .paper-name { font-family:"Times New Roman",Georgia,serif; font-size:clamp(26px,6vw,40px);
+  letter-spacing:.08em; text-transform:uppercase; color:#8b1e1e; font-weight:700; }
+.masthead .paper-sub { font-style:italic; color:#6b5d4a; margin-top:4px; font-size:15px; }
+.masthead .paper-line { border-top:1px solid #2b2118; margin-top:10px; padding-top:6px;
+  font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:#6b5d4a; }
+/* Карточка выпуска */
+.kartochka { border:1px solid #b08d4f; background:#fffdf6; margin:22px 0; padding:18px 20px;
+  display:flex; gap:18px; align-items:flex-start; transition:box-shadow .25s, transform .25s; }
+.kartochka:hover { box-shadow:0 4px 14px rgba(139,30,30,.22); transform:translateY(-2px); }
+.kartochka .nomer { flex:0 0 64px; text-align:center; border-right:1px solid #d8c9a8; padding-right:14px; }
+.kartochka .nomer .cifra { font-size:34px; font-weight:700; color:#8b1e1e; display:block; line-height:1.1; }
+.kartochka .nomer .slovo { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#6b5d4a; }
+.kartochka .oblozhka { flex:0 0 120px; }
+.kartochka .oblozhka img { width:120px; border:1px solid #b08d4f; padding:3px; background:#fff; }
+.kartochka h2 { font-size:21px; color:#2b2118; margin-bottom:5px; }
+.kartochka h2 a { color:inherit; text-decoration:none; }
+.kartochka h2 a:hover, .kartochka h2 a:focus { color:#8b1e1e; text-decoration:underline; }
+.kartochka .datlajn { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#8b1e1e; margin-bottom:7px; }
+.kartochka p.anons { font-size:15.5px; color:#4a3f30; }
+.zaglushka { text-align:center; border:1px dashed #b08d4f; padding:34px 20px; margin:26px 0; color:#6b5d4a; }
+.zaglushka .znak { font-size:40px; color:#b08d4f; line-height:1; }
+.zaglushka p { margin-top:8px; font-style:italic; }
+/* Нижняя строка */
+nav.podval { margin-top:30px; padding-top:14px; border-top:1px solid #2b2118; text-align:center;
+  font-size:13.5px; letter-spacing:.08em; }
+nav.podval a { color:#8b1e1e; text-decoration:none; margin:0 10px; }
+nav.podval a:hover, nav.podval a:focus { text-decoration:underline; }
+footer .kopirait { text-align:center; font-size:11.5px; color:#8a7b63; margin-top:16px; letter-spacing:.06em; }
+h2.razdel { font-size:16px; letter-spacing:.16em; text-transform:uppercase; color:#8b1e1e;
+  text-align:center; border-bottom:1px solid #d8c9a8; padding-bottom:6px; margin:28px 0 14px; }
+
+.lenta-zagolovok { text-align:center; margin:20px 0 6px; }
+.lenta-zagolovok .nad { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#8b1e1e; }
+.lenta-zagolovok h1 { font-size:24px; margin-top:4px; }
+/* Панель управления планом */
+.upravlenie { border:1px solid #b08d4f; background:#fffdf6; padding:14px 16px; margin:18px 0 8px; }
+.filters { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+.filters button { font-family:inherit; font-size:13.5px; letter-spacing:.06em; padding:6px 14px;
+  border:1px solid #b08d4f; background:#fff; color:#4a3f30; cursor:pointer; transition:all .2s; }
+.filters button:hover, .filters button:focus { border-color:#8b1e1e; color:#8b1e1e; }
+.filters button.act { background:#8b1e1e; border-color:#8b1e1e; color:#fffdf6; }
+.schetchik { text-align:center; font-size:15px; margin:12px 0 6px; }
+.schetchik strong { color:#8b1e1e; font-size:17px; }
+.progressbar { height:12px; border:1px solid #8b1e1e; background:#fffdf6; margin:6px 0 4px; }
+.progressbar .fill { height:100%; width:0%; background:#8b1e1e; transition:width .35s; }
+/* Список произведений */
+ul.plan { list-style:none; }
+ul.plan li { border-bottom:1px solid #d8c9a8; padding:11px 6px; display:flex; gap:12px; align-items:flex-start; }
+ul.plan li:last-child { border-bottom:0; }
+ul.plan input[type="checkbox"] { width:19px; height:19px; margin-top:3px; accent-color:#8b1e1e; cursor:pointer; flex:0 0 auto; }
+ul.plan label { cursor:pointer; flex:1; }
+ul.plan .avt { font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:#8b1e1e; }
+ul.plan .nazv { font-size:17px; font-weight:700; }
+ul.plan .opis { font-size:14.5px; color:#4a3f30; margin-top:2px; }
+ul.plan .tegi { margin-top:5px; }
+ul.plan .teg { display:inline-block; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  border:1px solid #b08d4f; padding:1px 7px; margin-right:5px; color:#6b5d4a; background:#fff; }
+li.sdelano .nazv { color:#8a7b63; text-decoration:line-through; }
+li.sdelano .opis, li.sdelano .tegi { opacity:.45; }
+.sbros { text-align:center; margin-top:16px; }
+.sbros button { font-family:inherit; font-size:13px; padding:6px 16px; border:1px solid #b08d4f;
+  background:#fffdf6; color:#6b5d4a; cursor:pointer; }
+.sbros button:hover, .sbros button:focus { border-color:#8b1e1e; color:#8b1e1e; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="paper-name" style="font-size:clamp(20px,4.5vw,28px);">Криминальные хроники веков</div>
+    <div class="paper-sub">Редакционный план: мировая классика как сводка происшествий</div>
+  </header>
+
+  <div class="lenta-zagolovok">
+    <div class="nad">Редакционный план</div>
+    <h1>Очередь дел в наборе</h1>
+    <p style="font-size:14.5px; color:#6b5d4a; margin-top:6px; font-style:italic;">
+      Отобрано из списка мировых шедевров: только те сюжеты, где есть убийство, самоубийство или воровство.</p>
+  </div>
+
+  <div class="upravlenie">
+    <div class="filters" role="group" aria-label="Фильтр по типу преступления">
+      <button type="button" class="act" data-f="vse">Все</button>
+      <button type="button" data-f="убийство">Убийство</button>
+      <button type="button" data-f="самоубийство">Самоубийство</button>
+      <button type="button" data-f="воровство">Воровство и афера</button>
+    </div>
+  </div>
+
+  <div class="schetchik">Отработано: <strong id="schet">0 из 41</strong></div>
+  <div class="progressbar" aria-hidden="true"><div class="fill" id="zapoln"></div></div>
+
+  <!-- Список строится скриптом из данных ниже; отметки хранятся в браузере -->
+  <ul class="plan" id="spisok"></ul>
+
+  <div class="sbros"><button type="button" id="sbros">Сбросить отметки</button></div>
+
+  <nav class="podval">
+    <a href="index.html">&#8592; Лента выпусков</a>
+    <a href="shablon-vypuska.html">Шаблон выпуска</a>
+  </nav>
+
+  <footer>
+    <div class="kopirait">&copy; [ИМЯ ИЗДАНИЯ]. Список редакционный, не канонический — дополняется и сокращается.</div>
+  </footer>
+
+</div>
+
+<script>
+var PLAN = [['А. Дюма', 'Три мушкетёра', 'Заговор кардинала, подмена алмазов, отравление кувшина вина.', ['убийство', 'воровство']], ['У. Шекспир', 'Отелло', 'Генерал убивает жену на почве инсинуаций; самоубийство после разоблачения.', ['убийство', 'самоубийство']], ['Ф. Достоевский', 'Преступление и наказание', 'Студент убивает топором старуху-процентщицу; награбленное закапывает под камнем.', ['убийство']], ['У. Шекспир', 'Гамлет', 'Убийство короля, отравленные клинок и кубок, дуэль с гибелью четверых.', ['убийство']], ['У. Шекспир', 'Макбет', 'Лорды режут друг друга на пути к трону; убийства по заказу жены.', ['убийство']], ['У. Шекспир', 'Ромео и Джульетта', 'Двойное самоубийство на почве семейной вражды.', ['самоубийство']], ['У. Шекспир', 'Ричард III', 'Герцог истребляет родню ради короны, включая принцев в Тауэре.', ['убийство']], ['А. Пушкин', 'Евгений Онегин', 'Дуэль из-за пустяка: поэт погибает, дуэлянт уезжает.', ['убийство']], ['А. Пушкин', 'Пиковая дама', 'Германн выманивает тайну трёх карт; старуха умирает, игрок сходит с ума.', ['воровство']], ['А. Пушкин', 'Моцарт и Сальери', 'Композитор подсыпает яд в бокал за трапезой.', ['убийство']], ['А. Пушкин', 'Капитанская дочка', 'Пугачёв вешает офицеров; Швабрин — на подкупе и клевете.', ['убийство']], ['А. Пушкин', 'Дубровский', 'Помещик становится атаманом разбойников, обирая соседей.', ['воровство']], ['Ф. Достоевский', 'Братья Карамазовы', 'Отец задушен; подозревается старший сын, а орудием — медный пестик.', ['убийство']], ['Ф. Достоевский', 'Идиот', 'Рогожин закалывает Настасью Филипповну булавкой.', ['убийство']], ['Ф. Достоевский', 'Бесы', 'Заговорщики убивают Шатова на набережной в темноте.', ['убийство']], ['Л. Толстой', 'Анна Каренина', 'Героиня бросается под поезд на станции.', ['самоубийство']], ['Л. Толстой', 'Война и мир', 'Дуэль Пьера с Долоховым из-за сплетен.', ['убийство']], ['Л. Толстой', 'Воскресение', 'Катюшу ошибочно осуждают по чужому делу — судебная ошибка.', ['убийство']], ['Н. Лесков', 'Леди Макбет Мценского уезда', 'Купчиха Катерина устраняет свёкра, мужа, наследника и ребёнка.', ['убийство']], ['А. Островский', 'Гроза', 'Катерина после признания в измене бросается в Волгу.', ['самоубийство']], ['М. Горький', 'На дне', 'В ночлежке убивают хозяина Костылёва.', ['убийство']], ['Н. Гоголь', 'Тарас Бульба', 'Сына казнят по приговору запорожцев; город сжигают.', ['убийство']], ['Н. Гоголь', 'Мёртвые души', 'Чичиков скупает мёртвых крестьян для закладной аферы.', ['воровство']], ['Н. Гоголь', 'Шинель', 'Акакия Акакиевича обирают на пустыре — ограбление средь бела дня.', ['воровство']], ['Н. Гоголь', 'Ревизор', 'Хлестаков вымогает взятки под видом столичного чиновника.', ['воровство']], ['В. Гюго', 'Собор Парижской Богоматери', 'Эсмеральду вешают по ложному обвинению.', ['убийство']], ['В. Гюго', 'Отверженные', 'Жан Вальжан — каторга за украденный каравай хлеба.', ['воровство']], ['А. Дюма', 'Граф Монте-Кристо', 'Дантеса топят в темнице по ложному доносу; месть растягивается на десятилетия.', ['воровство', 'убийство']], ['А. Дюма', 'Королева Марго', 'Отравления при дворе: книга и духи с ядом.', ['убийство']], ['Ч. Дикенс', 'Дэвид Копперфилд', 'Урия Гипп сговором прибирает чужое имущество к рукам.', ['воровство']], ['Ч. Дикенс', 'Холодный дом', 'Многолетняя тяжба съедает наследство: суд стоит дороже имущества.', ['воровство']], ['Ш. Бронте', 'Джейн Эйр', 'На чердаке поместья скрывают безумную жену: ночные поджоги и покушение.', ['убийство']], ['Э. Бронте', 'Грозовой перевал', 'Хитклифф годами отбивает чужое наследство, доводя хозяев до могилы.', ['воровство']], ['Р. Стивенсон', 'Остров сокровищ', 'Пираты разбойничают и режут друг друга за мешок дублонов.', ['воровство']], ['Р. Стивенсон', 'Странная история д-ра Джекила и мистера Хайда', 'Тёмная сторона доктора топчет и убивает прохожих.', ['убийство']], ['Дж. Лондон', 'Мартин Иден', 'Писатель уходит из жизни в открытом море.', ['самоубийство']], ['А. Конан Дойл', 'Этюд в багровых тонах', 'Мститель из Юты выслеживает обидчиков через океан.', ['убийство']], ['А. Конан Дойл', 'Собака Баскервилей', 'Баронета травят гигантской гончей ради поместья.', ['убийство']], ['А. Кристи', 'Убийство в Восточном экспрессе', 'Пассажиры ватагой расправляются с похитителем детей.', ['убийство']], ['А. Кристи', 'Десять негритят', 'Гостей острова один за другим устраняет кукловод.', ['убийство']], ['О. Уайльд', 'Преступление лорда Артура Сэвила', 'Лорд готовится к свадьбе убийством: прорицателя топят в Темзе.', ['убийство']]];
+
+(function () {
+  var KLYUCH = 'plan-hronik';
+  var spisok = document.getElementById('spisok');
+  var schet  = document.getElementById('schet');
+  var zapoln = document.getElementById('zapoln');
+  var filtry = document.querySelectorAll('.filters button');
+  var tekuwij = 'vse';
+  var otmetki;
+  try { otmetki = JSON.parse(localStorage.getItem(KLYUCH)) || {}; }
+  catch (e) { otmetki = {}; }
+
+  function sohranit() {
+    try { localStorage.setItem(KLYUCH, JSON.stringify(otmetki)); } catch (e) {}
+  }
+
+  function risovat() {
+    var vsego = PLAN.length, sdelano = 0, html = '';
+    for (var i = 0; i < PLAN.length; i++) {
+      var p = PLAN[i];
+      var sost = otmetki[i] ? ' sdelano' : '';
+      if (otmetki[i]) sdelano++;
+      if (tekuwij !== 'vse' && p[3].indexOf(tekuwij) === -1) continue;
+      var tegi = '';
+      for (var t = 0; t < p[3].length; t++) tegi += '<span class="teg">' + p[3][t] + '</span>';
+      html += '<li class="' + sost + '">'
+        + '<input type="checkbox" id="p' + i + '" data-i="' + i + '"' + (otmetki[i] ? ' checked' : '') + '>'
+        + '<label for="p' + i + '">'
+        + '<span class="avt">' + p[0] + '</span> '
+        + '<span class="nazv">' + p[1] + '</span>'
+        + '<div class="opis">' + p[2] + '</div>'
+        + '<div class="tegi">' + tegi + '</div>'
+        + '</label></li>';
+    }
+    spisok.innerHTML = html;
+    schet.textContent = sdelano + ' из ' + vsego;
+    zapoln.style.width = (sdelano / vsego * 100) + '%';
+  }
+
+  spisok.addEventListener('change', function (e) {
+    var i = e.target.getAttribute('data-i');
+    if (i === null) return;
+    otmetki[i] = e.target.checked;
+    sohranit();
+    risovat();
+  });
+
+  for (var f = 0; f < filtry.length; f++) {
+    filtry[f].addEventListener('click', function () {
+      for (var k = 0; k < filtry.length; k++) filtry[k].classList.remove('act');
+      this.classList.add('act');
+      tekuwij = this.getAttribute('data-f');
+      risovat();
+    });
+  }
+
+  document.getElementById('sbros').addEventListener('click', function () {
+    otmetki = {}; sohranit(); risovat();
+  });
+
+  risovat();
+})();
+</script>
+</body>
+</html>
