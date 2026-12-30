@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Криминальная хроника — выпуск № 3</title>
+<!--
+  ═══════════════════════════════════════════════════════════════
+  ШАБЛОН ВЫПУСКА «КРИМИНАЛЬНОЙ ХРОНИКИ» (болванка для № 3)
+
+  КАК ПОЛЬЗОВАТЬСЯ:
+  1. Меняйте только текст внутри тегов и подписи к гравюрам.
+  2. Гравюра вставляется строкой вида:
+     <img src="data:image/png;base64,ВАША_ДЛИННАЯ_СТРОКА" alt="описание">
+     Просто замените placeholder-блок на img с data-URI вашей картинки.
+  3. Все слоты помечены комментарием [ СЛОТ ] — ищите их поиском.
+  4. Когда выпуск готов: сохраните файл как imya-vypuska.html
+     (маленькими буквами, латиницей, через дефис) и загрузите на GitHub
+     рядом с index.html — карточка в ленту добавляется отдельно.
+  5. Разделы, отмеченные комментарием [ ОПЦИОНАЛЬНО ], можно удалить.
+  ═══════════════════════════════════════════════════════════════
+-->
+<style>
+  :root {
+    --paper: #f2ead8;
+    --paper-deep: #e8dec4;
+    --ink: #2f2416;
+    --ink-soft: #5a4a33;
+    --accent: #8b1a1a;
+    --line: #6b5232;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    background-image: repeating-linear-gradient(0deg, transparent 0 27px, rgba(107, 82, 50, .05) 27px 28px);
+    color: var(--ink);
+    font-family: "PT Serif", Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .sheet { max-width: 760px; margin: 0 auto; padding: 28px 20px 48px; }
+
+  /* ── Навигация ─────────────────────────────────────────── */
+  .topnav {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 12px; flex-wrap: wrap;
+    border-bottom: 2px solid var(--line); padding-bottom: 12px;
+    font-size: 14px; letter-spacing: .06em;
+  }
+  .topnav a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+  .topnav a:hover { color: var(--ink); border-bottom-style: solid; }
+  .topnav .num { color: var(--ink-soft); font-style: italic; }
+
+  /* ── Шапка издания ─────────────────────────────────────── */
+  .masthead { text-align: center; padding: 26px 0 6px; }
+  .masthead h2 {
+    font-size: 15px; font-weight: normal; letter-spacing: .35em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  .masthead .rule { border: 0; border-top: 1px solid var(--line); border-bottom: 3px double var(--line); margin: 10px 0 0; height: 4px; }
+
+  /* ── Заголовок выпуска ─────────────────────────────────── */
+  .headline { text-align: center; padding: 26px 0 6px; }
+  .headline h1 {
+    font-size: clamp(26px, 5vw, 40px);
+    line-height: 1.2; letter-spacing: .02em;
+    color: var(--accent); font-weight: 700;
+  }
+  .headline .kicker {
+    display: block; margin-bottom: 10px;
+    font-size: 13px; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .dateline { text-align: center; font-style: italic; color: var(--ink-soft); font-size: 15px; padding-bottom: 18px; }
+
+  /* ── Текст ─────────────────────────────────────────────── */
+  .lead { font-size: 19px; font-weight: 700; margin: 6px 0 18px; }
+  p.body-text { margin: 0 0 16px; text-indent: 1.6em; }
+  p.body-text.drop::first-letter {
+    float: left; font-size: 3.1em; line-height: .9;
+    padding: 2px 8px 0 0; color: var(--accent); font-weight: 700;
+  }
+
+  /* ── Гравюра и подпись ─────────────────────────────────── */
+  figure.engraving { margin: 24px 0; }
+  figure.engraving img {
+    display: block; width: 100%; height: auto;
+    border: 3px double var(--line); padding: 6px; background: #faf6ea;
+  }
+  figure.engraving figcaption {
+    font-size: 13.5px; font-style: italic; color: var(--ink-soft);
+    text-align: center; padding-top: 8px; letter-spacing: .02em;
+  }
+  .img-slot {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    border: 3px dashed var(--line); background: var(--paper-deep);
+    color: var(--ink-soft); font-style: italic; font-size: 14px;
+    aspect-ratio: 4 / 3; padding: 16px;
+  }
+
+  /* ── Врезки-мнения ─────────────────────────────────────── */
+  aside.voice {
+    margin: 26px 0; padding: 16px 20px;
+    border-top: 3px double var(--line); border-bottom: 3px double var(--line);
+    background: rgba(232, 222, 196, .6);
+  }
+  aside.voice .voice-title {
+    font-size: 12.5px; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 8px; font-weight: 700;
+  }
+  aside.voice p { font-style: italic; text-indent: 0; }
+  aside.voice .who { font-style: normal; font-size: 13.5px; color: var(--ink-soft); margin-top: 8px; }
+
+  /* ── Подвал ────────────────────────────────────────────── */
+  .colophon {
+    margin-top: 40px; padding-top: 16px; border-top: 3px double var(--line);
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-soft);
+  }
+  .colophon a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+  .colophon a:hover { border-bottom-style: solid; }
+  .copyright { text-align: center; margin-top: 14px; font-size: 12.5px; color: var(--ink-soft); letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- [ СЛОТ ] Навигация: ссылки не меняйте, номер выпуска поправьте -->
+  <nav class="topnav">
+    <a href="index.html">← Лента выпусков</a>
+    <span class="num">Выпуск № [НОМЕР]</span>
+    <a href="index.html">Архив издания →</a>
+  </nav>
+
+  <header class="masthead">
+    <h2>Криминальная хроника</h2>
+    <hr class="rule">
+  </header>
+
+  <!-- [ СЛОТ ] Киккер (надстрочная рубрика, одна строка) -->
+  <div class="headline">
+    <span class="kicker">[РУБРИКА: СКАНДАЛ · ЗАГОВОР · СУД]</span>
+    <!-- [ СЛОТ ] Заголовок выпуска: коротко, ярко, с полным названием события -->
+    <h1>[ЗАГОЛОВОК ВЫПУСКА]</h1>
+  </div>
+
+  <!-- [ СЛОТ ] Датлайн: место действия и эпоха -->
+  <p class="dateline">[ГОРОД], [ГОД]. — correspondent of the Chronicle, собственный корреспондент.</p>
+
+  <!-- [ СЛОТ ] Лид: первые 2–3 предложения, суть скандала -->
+  <p class="lead">[Лид выпуска: кто, где, что случилось и чем это пахнет.]</p>
+
+  <!-- [ СЛОТ ] Вступительный абзац с буквицей (класс .drop даёт красную буквицу) -->
+  <p class="body-text drop">[Первый абзац текста. Буквица ставится автоматически у первого абзаца с классом drop.]</p>
+
+  <!-- ═══ ГРАВЮРА 1 ════════════════════════════════════════
+       [ СЛОТ ] Замените .img-slot на:
+       <figure class="engraving">
+         <img src="data:image/png;base64,ВАША_СТРОКА" alt="Гравюра: описание сцены">
+         <figcaption>Гравюра: [подпись в духе старинного издания].</figcaption>
+       </figure>
+       Иллюстрацию принято ставить после первого-второго абзаца.
+  ═══════════════════════════════════════════════════════ -->
+  <figure class="engraving">
+    <div class="img-slot">МЕСТО ПОД ГРАВЮРУ № 1 — сцена события (арест, драка, облава)</div>
+    <figcaption>[Подпись к первой гравюре.]</figcaption>
+  </figure>
+
+  <!-- [ СЛОТ ] Развитие сюжета: 2–3 абзаца, меняйте класс p.body-text -->
+  <p class="body-text">[Второй абзац: детали происшествия, показания свидетелей.]</p>
+  <p class="body-text">[Третий абзац: что сказали эксперты современники, чем ответили власти.]</p>
+
+  <!-- ═══ ГРАВЮРА 2 ════════════════════════════════════════ -->
+  <figure class="engraving">
+    <div class="img-slot">МЕСТО ПОД ГРАВЮРУ № 2 — жертва или главный suspect</div>
+    <figcaption>[Подпись ко второй гравюре: лист-посвящение.]</figcaption>
+  </figure>
+
+  <!-- [ СЛОТ ] Раздел о жертвах и пострадавших -->
+  <p class="body-text">[Абзац о жертве: кто пострадал и почему это трогает читателя.]</p>
+
+  <!-- ═══ ВРЕЗКА 1 (опционально) ═══════════════════════════ -->
+  <aside class="voice">
+    <div class="voice-title">Мнение экспертов</div>
+    <p>[1–2 предложения «экспертного» взгляда на произошедшее — пусть звучат как из современных СМИ, на фоне старинного антуража это и есть соль сатиры.]</p>
+    <p class="who">— [Имя или должность эксперта.]</p>
+  </aside>
+
+  <!-- [ СЛОТ ] Анатомия события: как всё было устроено, 1–2 абзаца -->
+  <p class="body-text">[Разбор механизма: кто, как и зачем. Здесь хорошо работают списки деталей — если нужны, вложите обычный ul внутри абзацного ритма.]</p>
+
+  <!-- ═══ ГРАВЮРА 3 ════════════════════════════════════════ -->
+  <figure class="engraving">
+    <div class="img-slot">МЕСТО ПОД ГРАВЮРУ № 3 — злодей за «работой»</div>
+    <figcaption>[Подпись к третьей гравюре.]</figcaption>
+  </figure>
+
+  <!-- [ СЛОТ ] Досье подозреваемых: перечислением или абзацами -->
+  <p class="body-text">[Досье: кто проходит по делу, роли и мотивы каждого.]</p>
+
+  <!-- ═══ ВРЕЗКА 2 (опционально) ═══════════════════════════ -->
+  <aside class="voice">
+    <div class="voice-title">Комментарий юриста</div>
+    <p>[Ироничное «юридическое» пояснение: что светит фигурантам по законам эпохи.]</p>
+    <p class="who">— [Имя юриста или судебная канцелярия.]</p>
+  </aside>
+
+  <!-- ═══ ГРАВЮРА 4 ════════════════════════════════════════ -->
+  <figure class="engraving">
+    <div class="img-slot">МЕСТО ПОД ГРАВЮРУ № 4 — развязка: суд, казнь, трибунал</div>
+    <figcaption>[Подпись к четвёртой гравюре.]</figcaption>
+  </figure>
+
+  <!-- [ СЛОТ ] Финал: мораль хроники, 1–2 абзаца -->
+  <p class="body-text">[Развязка и мораль. Заканчивайте фразой, которая держит читателя до следующего выпуска.]</p>
+
+  <!-- [ СЛОТ ] Подвал: ссылки на соседние выпуски -->
+  <footer class="colophon">
+    <a href="[predyidushhiy-vyipusk].html">← Предыдущий выпуск</a>
+    <span>Выпуск № [НОМЕР]</span>
+    <a href="index.html">Все выпуски →</a>
+  </footer>
+  <p class="copyright">© 2026, [ИМЯ АВТОРА]. Сатирическое издание. Перепечатка — с указанием источника.</p>
+
+</div>
+</body>
+</html>
