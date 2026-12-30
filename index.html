@@ -3,115 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Криминальные хроники веков</title>
+<title>Криминальная хроника — выпуски</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
-body { background:#efe6d0; font-family:Georgia,"Times New Roman",serif; color:#2b2118; line-height:1.55; }
-.sheet { max-width:760px; margin:24px auto 40px; background:#faf6ea; border:3px double #8b1e1e;
-  box-shadow:0 3px 14px rgba(43,33,24,.18); padding:34px 38px 40px; }
-@media (max-width:640px){ .sheet{ margin:10px; padding:22px 16px 30px; } }
-/* Шапка газеты */
-.masthead { text-align:center; border-bottom:3px double #2b2118; padding-bottom:14px; margin-bottom:8px; }
-.masthead .paper-name { font-family:"Times New Roman",Georgia,serif; font-size:clamp(26px,6vw,40px);
-  letter-spacing:.08em; text-transform:uppercase; color:#8b1e1e; font-weight:700; }
-.masthead .paper-sub { font-style:italic; color:#6b5d4a; margin-top:4px; font-size:15px; }
-.masthead .paper-line { border-top:1px solid #2b2118; margin-top:10px; padding-top:6px;
-  font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:#6b5d4a; }
-/* Карточка выпуска */
-.kartochka { border:1px solid #b08d4f; background:#fffdf6; margin:22px 0; padding:18px 20px;
-  display:flex; gap:18px; align-items:flex-start; transition:box-shadow .25s, transform .25s; }
-.kartochka:hover { box-shadow:0 4px 14px rgba(139,30,30,.22); transform:translateY(-2px); }
-.kartochka .nomer { flex:0 0 64px; text-align:center; border-right:1px solid #d8c9a8; padding-right:14px; }
-.kartochka .nomer .cifra { font-size:34px; font-weight:700; color:#8b1e1e; display:block; line-height:1.1; }
-.kartochka .nomer .slovo { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#6b5d4a; }
-.kartochka .oblozhka { flex:0 0 120px; }
-.kartochka .oblozhka img { width:120px; border:1px solid #b08d4f; padding:3px; background:#fff; }
-.kartochka h2 { font-size:21px; color:#2b2118; margin-bottom:5px; }
-.kartochka h2 a { color:inherit; text-decoration:none; }
-.kartochka h2 a:hover, .kartochka h2 a:focus { color:#8b1e1e; text-decoration:underline; }
-.kartochka .datlajn { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#8b1e1e; margin-bottom:7px; }
-.kartochka p.anons { font-size:15.5px; color:#4a3f30; }
-.zaglushka { text-align:center; border:1px dashed #b08d4f; padding:34px 20px; margin:26px 0; color:#6b5d4a; }
-.zaglushka .znak { font-size:40px; color:#b08d4f; line-height:1; }
-.zaglushka p { margin-top:8px; font-style:italic; }
-/* Нижняя строка */
-nav.podval { margin-top:30px; padding-top:14px; border-top:1px solid #2b2118; text-align:center;
-  font-size:13.5px; letter-spacing:.08em; }
-nav.podval a { color:#8b1e1e; text-decoration:none; margin:0 10px; }
-nav.podval a:hover, nav.podval a:focus { text-decoration:underline; }
-footer .kopirait { text-align:center; font-size:11.5px; color:#8a7b63; margin-top:16px; letter-spacing:.06em; }
-h2.razdel { font-size:16px; letter-spacing:.16em; text-transform:uppercase; color:#8b1e1e;
-  text-align:center; border-bottom:1px solid #d8c9a8; padding-bottom:6px; margin:28px 0 14px; }
-
-.lenta-zagolovok { text-align:center; margin:20px 0 6px; }
-.lenta-zagolovok .nad { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#8b1e1e; }
-.lenta-zagolovok h1 { font-size:24px; margin-top:4px; }
+  :root{
+    --bumaga:#f4ecd8; --chernila:#2b2118; --krasnyi:#8b1a12;
+    --liniya:#6b5a3e; --tusk:#5a4c38;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:#e8dfc8; color:var(--chernila);
+       font-family:"PT Sans", Georgia, serif;}
+  .list{max-width:760px; margin:18px auto; padding:26px 30px 40px;
+        background:var(--bumaga);
+        border:3px double var(--liniya); outline:1px solid var(--liniya);
+        outline-offset:5px;}
+  header{text-align:center; border-bottom:2px solid var(--chernila); padding-bottom:14px}
+  .mast{font-family:"PT Serif", Georgia, serif; font-weight:700; letter-spacing:.14em;
+        font-size:34px; margin:6px 0 2px; text-transform:uppercase}
+  .pod{font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--tusk)}
+  nav{margin-top:12px; font-size:15px}
+  nav a{color:var(--krasnyi); text-decoration:none; border-bottom:1px solid var(--krasnyi)}
+  h2.rubrika{font-family:"PT Serif", Georgia, serif; font-size:22px; text-align:center;
+        margin:26px 0 18px; letter-spacing:.08em; text-transform:uppercase}
+  .kartochka{border-top:1px solid var(--liniya); padding:18px 0 22px;
+        display:flex; gap:18px; text-decoration:none; color:inherit}
+  .kartochka:first-of-type{border-top:none}
+  .kartochka:hover .zag{color:var(--krasnyi)}
+  .oblozhka{flex:0 0 220px}
+  .oblozhka img{width:220px; height:auto; border:1px solid var(--liniya);
+        box-shadow:3px 3px 0 rgba(43,33,24,.25)}
+  .nomer-znak{width:220px; height:290px; display:flex; align-items:center; justify-content:center;
+        border:1px solid var(--liniya); background:#ece2c8;
+        font-family:"PT Serif", Georgia, serif; font-size:120px; color:var(--krasnyi);
+        box-shadow:3px 3px 0 rgba(43,33,24,.25)}
+  .nomer-plashka{display:inline-block; font-size:13px; letter-spacing:.16em;
+        text-transform:uppercase; color:#fff; background:var(--krasnyi); padding:3px 10px}
+  .zag{font-family:"PT Serif", Georgia, serif; font-weight:700; font-size:21px;
+        line-height:1.3; margin:8px 0 4px}
+  .datlayn{font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--tusk)}
+  .anons{font-size:16px; line-height:1.55; margin:8px 0 10px}
+  .chitat{color:var(--krasnyi); font-size:15px; border-bottom:1px solid var(--krasnyi)}
+  .pussto{text-align:center; color:var(--tusk); padding:40px 0; font-size:17px;
+        border:1px dashed var(--liniya); margin-top:18px}
+  footer{margin-top:30px; border-top:2px solid var(--chernila); padding-top:12px;
+        text-align:center; font-size:14px; color:var(--tusk)}
+  footer a{color:var(--krasnyi); text-decoration:none; border-bottom:1px solid var(--krasnyi)}
+  @media (max-width:600px){
+    .list{padding:18px 14px 30px; margin:10px}
+    .kartochka{flex-direction:column}
+    .oblozhka, .nomer-znak{flex:none; width:100%}
+    .nomer-znak{height:200px; font-size:90px}
+    .oblozhka img{width:100%}
+    .mast{font-size:26px}
+  }
 </style>
 </head>
 <body>
-<div class="sheet">
-
-  <header class="masthead">
-    <div class="paper-name">Криминальные хроники веков</div>
-    <div class="paper-sub">Сатирическая газета для тех, кто читает классику как сводку происшествий</div>
-    <div class="paper-line">основано в эпохе великих сюжетов &middot; выходит по мере накопления улик</div>
+<div class="list">
+  <header>
+    <div class="pod">Ежедневный листок происшествий · издаются с 1625 года</div>
+    <div class="mast">Криминальная хроника</div>
+    <nav><a href="plan-hronik.html">План хроник</a></nav>
   </header>
 
-  <div class="lenta-zagolovok">
-    <div class="nad">Архив выпусков</div>
-    <h1>Свежие номера</h1>
-  </div>
-
-  <!-- Лента строится скриптом из каталога vypuski.js -->
-  <div id="lenta" aria-live="polite"></div>
-
-  <noscript>
-    <div class="zaglushka">
-      <div class="znak">&#9998;</div>
-      <p>Для отображения ленты включите JavaScript в браузере.</p>
-    </div>
-  </noscript>
-
-  <nav class="podval">
-    <a href="plan-hronik.html">План хроник</a>
-    <a href="shablon-vypuska.html">Шаблон выпуска</a>
-  </nav>
+  <h2 class="rubrika">Выпуски</h2>
+  <div id="lenta"></div>
+  <div class="pussto" id="zaglushka" hidden>Архив пуст. Первый выпуск — скоро.</div>
 
   <footer>
-    <div class="kopirait">&copy; [ИМЯ ИЗДАНИЯ]. Все совпадения с классикой — не случайны.</div>
+    <a href="plan-hronik.html">← План хроник: что уже сделано и что впереди</a>
   </footer>
-
 </div>
 
 <script src="vypuski.js"></script>
 <script>
-(function () {
+(function(){
   var lenta = document.getElementById('lenta');
-  if (typeof VYPUSKI === 'undefined' || !VYPUSKI.length) {
-    lenta.innerHTML = '<div class="zaglushka">'
-      + '<div class="znak">&#10087;</div>'
-      + '<p>Архив пуст. Первый выпуск готовится к печати &mdash;<br>'
-      + 'смотрите <a href="plan-hronik.html">план хроник</a> и <a href="shablon-vypuska.html">шаблон выпуска</a>.</p>'
+  var spisok = (window.VYPUSKI || []).slice().sort(function(a,b){return b.nomer - a.nomer;});
+  document.getElementById('zaglushka').hidden = spisok.length > 0;
+  spisok.forEach(function(v){
+    var a = document.createElement('a');
+    a.className = 'kartochka';
+    a.href = v.fayl;
+    var media = v.oblozhka
+      ? '<div class="oblozhka"><img src="' + v.oblozhka + '" alt="Обложка выпуска №' + v.nomer + '"></div>'
+      : '<div class="oblozhka"><div class="nomer-znak">' + v.nomer + '</div></div>';
+    a.innerHTML = media
+      + '<div class="tekst">'
+      +   '<span class="nomer-plashka">Выпуск №' + v.nomer + '</span>'
+      +   '<div class="zag"></div>'
+      +   '<div class="datlayn"></div>'
+      +   '<div class="anons"></div>'
+      +   '<span class="chitat">Читать выпуск →</span>'
       + '</div>';
-    return;
-  }
-  var html = '';
-  for (var i = 0; i < VYPUSKI.length; i++) {
-    var v = VYPUSKI[i];
-    var oblozhka = v.oblozhka
-      ? '<div class="oblozhka"><img src="' + v.oblozhka + '" alt="Миниатюра выпуска № ' + v.nomer + '"></div>'
-      : '';
-    var cifra = v.oblozhka ? '' : '<span class="cifra">' + v.nomer + '</span><span class="slovo">выпуск</span>';
-    html += '<article class="kartochka">'
-      + '<div class="nomer">' + cifra + '</div>'
-      + oblozhka
-      + '<div>'
-      + '<div class="datlajn">' + v.datlajn + '</div>'
-      + '<h2><a href="' + v.fajl + '">' + v.zagolovok + '</a></h2>'
-      + '<p class="anons">' + v.anonons + '</p>'
-      + '</div></article>';
-  }
-  lenta.innerHTML = html;
+    a.querySelector('.zag').textContent = v.zagolovok;
+    a.querySelector('.datlayn').textContent = v.datlayn;
+    a.querySelector('.anons').textContent = v.anons;
+    lenta.appendChild(a);
+  });
 })();
 </script>
 </body>
