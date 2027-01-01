@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ ЗАГОЛОВОК ВЫПУСКА ] — Криминальные хроники веков</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#efe6d0; font-family:Georgia,"Times New Roman",serif; color:#2b2118; line-height:1.55; }
+.sheet { max-width:760px; margin:24px auto 40px; background:#faf6ea; border:3px double #8b1e1e;
+  box-shadow:0 3px 14px rgba(43,33,24,.18); padding:34px 38px 40px; }
+@media (max-width:640px){ .sheet{ margin:10px; padding:22px 16px 30px; } }
+/* Шапка газеты */
+.masthead { text-align:center; border-bottom:3px double #2b2118; padding-bottom:14px; margin-bottom:8px; }
+.masthead .paper-name { font-family:"Times New Roman",Georgia,serif; font-size:clamp(26px,6vw,40px);
+  letter-spacing:.08em; text-transform:uppercase; color:#8b1e1e; font-weight:700; }
+.masthead .paper-sub { font-style:italic; color:#6b5d4a; margin-top:4px; font-size:15px; }
+.masthead .paper-line { border-top:1px solid #2b2118; margin-top:10px; padding-top:6px;
+  font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:#6b5d4a; }
+/* Карточка выпуска */
+.kartochka { border:1px solid #b08d4f; background:#fffdf6; margin:22px 0; padding:18px 20px;
+  display:flex; gap:18px; align-items:flex-start; transition:box-shadow .25s, transform .25s; }
+.kartochka:hover { box-shadow:0 4px 14px rgba(139,30,30,.22); transform:translateY(-2px); }
+.kartochka .nomer { flex:0 0 64px; text-align:center; border-right:1px solid #d8c9a8; padding-right:14px; }
+.kartochka .nomer .cifra { font-size:34px; font-weight:700; color:#8b1e1e; display:block; line-height:1.1; }
+.kartochka .nomer .slovo { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#6b5d4a; }
+.kartochka .oblozhka { flex:0 0 120px; }
+.kartochka .oblozhka img { width:120px; border:1px solid #b08d4f; padding:3px; background:#fff; }
+.kartochka h2 { font-size:21px; color:#2b2118; margin-bottom:5px; }
+.kartochka h2 a { color:inherit; text-decoration:none; }
+.kartochka h2 a:hover, .kartochka h2 a:focus { color:#8b1e1e; text-decoration:underline; }
+.kartochka .datlajn { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#8b1e1e; margin-bottom:7px; }
+.kartochka p.anons { font-size:15.5px; color:#4a3f30; }
+.zaglushka { text-align:center; border:1px dashed #b08d4f; padding:34px 20px; margin:26px 0; color:#6b5d4a; }
+.zaglushka .znak { font-size:40px; color:#b08d4f; line-height:1; }
+.zaglushka p { margin-top:8px; font-style:italic; }
+/* Нижняя строка */
+nav.podval { margin-top:30px; padding-top:14px; border-top:1px solid #2b2118; text-align:center;
+  font-size:13.5px; letter-spacing:.08em; }
+nav.podval a { color:#8b1e1e; text-decoration:none; margin:0 10px; }
+nav.podval a:hover, nav.podval a:focus { text-decoration:underline; }
+footer .kopirait { text-align:center; font-size:11.5px; color:#8a7b63; margin-top:16px; letter-spacing:.06em; }
+h2.razdel { font-size:16px; letter-spacing:.16em; text-transform:uppercase; color:#8b1e1e;
+  text-align:center; border-bottom:1px solid #d8c9a8; padding-bottom:6px; margin:28px 0 14px; }
+
+article h1 { font-size:clamp(24px,5vw,34px); text-align:center; line-height:1.25; margin:18px 0 8px; }
+.kikker { text-align:center; font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; color:#8b1e1e; margin-top:14px; }
+.datlajn-str { text-align:center; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:#6b5d4a;
+  border-bottom:1px solid #d8c9a8; padding-bottom:12px; }
+p.lead::first-letter { font-size:52px; line-height:.9; float:left; padding:4px 8px 0 0; color:#8b1e1e; font-weight:700; }
+article p { margin:0 0 16px; font-size:17px; text-align:justify; hyphens:auto; }
+figure.gravyura { margin:22px 0; text-align:center; }
+figure.gravyura img { max-width:100%; border:1px solid #2b2118; outline:3px double #b08d4f; outline-offset:4px;
+  padding:6px; background:#fffdf6; }
+figure.gravyura .pods { font-size:13px; font-style:italic; color:#6b5d4a; margin-top:10px; }
+.vrezka { border:1px solid #8b1e1e; background:#fffdf6; padding:16px 20px; margin:22px 0; }
+.vrezka .nadvrez { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#8b1e1e; margin-bottom:8px; }
+.vrezka p { font-size:15.5px; margin:0 0 8px; }
+.vrezka p:last-child { margin-bottom:0; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <nav class="podval" style="border-top:0; margin-top:0; padding-top:0;">
+    <a href="index.html">&#8592; Лента выпусков</a>
+  </nav>
+
+  <!-- [ СЛОТ: КИККЕР ] Надстрочная рубрика, 2–4 слова: "АФЕРА · ЗАГОВОР · СУД" -->
+  <div class="kikker">[ РУБРИКА · ЧЕРЕЗ ТОЧКУ С ПРИМЕ ]</div>
+
+  <!-- [ СЛОТ: ЗАГОЛОВОК ] Кричащий заголовок, как в старых газетах -->
+  <h1>[ ЗАГОЛОВОК ВЫПУСКА ЗАГЛАВНЫМИ БУКВАМИ ]</h1>
+
+  <!-- [ СЛОТ: ДАТЛАЙН ] Город и век действия -->
+  <div class="datlajn-str">[ ГОРОД ], [ ВЕК ]. &mdash; собственный корреспондент издания</div>
+
+  <article>
+    <!-- [ СЛОТ: ЛИД ] Первые 2–3 предложения — суть события. У первого абзаца красная буквица (стиль lead) -->
+    <p class="lead">[ ЛИД ВЫПУСКА: что случилось, где, с кем и чем всё кончилось. Два-три предложения. ]</p>
+
+    <!-- [ СЛОТ: ТЕКСТ ] Шесть абзацев по структуре: событие -> жертва -> анатомия -> досье -> финал -->
+    <p>[ Абзац 1. Подробности события: кто, где, при каких обстоятельствах. ]</p>
+
+    <!-- [ СЛОТ: ГРАВЮРА 1 — обычно сцена ареста или происшествия ] -->
+    <!-- Вставьте вместо комментария:
+         <figure class="gravyura">
+           <img src="data:image/png;base64,ВАША_ДЛИННАЯ_СТРОКА" alt="описание сцены">
+           <figcaption class="pods">Гравюра. Подпись под иллюстрацией.</figcaption>
+         </figure> -->
+    <figure class="gravyura"><div style="border:1px dashed #b08d4f; padding:60px 20px; color:#8a7b63; font-style:italic;">МЕСТО ПОД ГРАВЮРУ № 1</div>
+      <figcaption class="pods">[ Подпись под гравюрой ]</figcaption></figure>
+
+    <p>[ Абзац 2. О жертве: кто пострадал, кем был при жизни, последняя строчка его биографии. ]</p>
+
+    <!-- [ СЛОТ: ГРАВЮРА 2 — обычно лист-посвящение жертве, портрет в раме ] -->
+    <figure class="gravyura"><div style="border:1px dashed #b08d4f; padding:60px 20px; color:#8a7b63; font-style:italic;">МЕСТО ПОД ГРАВЮРУ № 2</div>
+      <figcaption class="pods">[ Подпись под гравюрой ]</figcaption></figure>
+
+    <p>[ Абзац 3. Анатомия преступления: как действовал злодей, какие приёмы использовал. ]</p>
+
+    <!-- [ СЛОТ: ГРАВЮРА 3 — обычно злодей за "работой" ] -->
+    <figure class="gravyura"><div style="border:1px dashed #b08d4f; padding:60px 20px; color:#8a7b63; font-style:italic;">МЕСТО ПОД ГРАВЮРУ № 3</div>
+      <figcaption class="pods">[ Подпись под гравюрой ]</figcaption></figure>
+
+    <p>[ Абзац 4. Досье подозреваемых: кто ещё замешан, их роли. ]</p>
+
+    <!-- Врезка "Мнение экспертов" -->
+    <aside class="vrezka">
+      <div class="nadvrez">Мнение экспертов</div>
+      <p>[ Что сказали бы современные специалисты — психологи, криминалисты, историки. ]</p>
+    </aside>
+
+    <p>[ Абзац 5. Финал истории: чем закончилось, что стало с героями. ]</p>
+
+    <!-- [ СЛОТ: ГРАВЮРА 4 — обычно суд или эпилог ] -->
+    <figure class="gravyura"><div style="border:1px dashed #b08d4f; padding:60px 20px; color:#8a7b63; font-style:italic;">МЕСТО ПОД ГРАВЮРУ № 4</div>
+      <figcaption class="pods">[ Подпись под гравюрой ]</figcaption></figure>
+
+    <!-- Врезка "Комментарий юриста" -->
+    <aside class="vrezka">
+      <div class="nadvrez">Комментарий юриста</div>
+      <p>[ Как бы квалифицировали дело по современному законодательству. ]</p>
+    </aside>
+
+    <p>[ Абзац 6. Редакционная мораль: чему эта история учит читателя. ]</p>
+  </article>
+
+  <nav class="podval">
+    <a href="index.html">&#8592; Лента выпусков</a>
+  </nav>
+
+  <footer>
+    <div class="kopirait">&copy; [ИМЯ ИЗДАНИЯ]. Все совпадения с классикой — не случайны.</div>
+  </footer>
+
+</div>
+</body>
+</html>
